@@ -62,7 +62,7 @@ export default function AskMatchPanel({ matchId, token }) {
       setItems((prev) =>
         prev.map((item) =>
           item.id === id
-            ? { ...item, answer: err.message, refused: true, sources: [] }
+            ? { ...item, answer: err.message, error: true, refused: false, sources: [] }
             : item,
         ),
       );
@@ -145,20 +145,24 @@ export default function AskMatchPanel({ matchId, token }) {
           items.map((item) => (
             <div key={item.id} className="qa-item">
               <div className="qa-q">{item.question}</div>
-              <div className={`qa-a ${item.refused ? 'refused' : ''}`}>
+              <div className={`qa-a ${item.error ? 'errored' : item.refused ? 'refused' : ''}`}>
                 {item.answer === null ? (
                   <span className="panel-subtitle">Checking stored match data...</span>
                 ) : (
                   <>
                     <p>{item.answer}</p>
                     <div className="qa-meta">
-                      <span className={`meta-tag ${item.refused ? 'warn' : ''}`}>
-                        {item.refused ? 'Refused (out of scope)' : 'Grounded fact'}
+                      <span className={`meta-tag ${item.error ? 'err' : item.refused ? 'warn' : ''}`}>
+                        {item.error
+                          ? 'Request error'
+                          : item.refused
+                            ? 'Refused (out of scope)'
+                            : 'Grounded fact'}
                       </span>
                       {item.sources?.map((src) => (
                         <span key={src} className="meta-tag">{src}</span>
                       ))}
-                      {typeof window !== 'undefined' && 'speechSynthesis' in window && (
+                      {!item.error && typeof window !== 'undefined' && 'speechSynthesis' in window && (
                         <button
                           type="button"
                           className="chip-btn"

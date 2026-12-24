@@ -124,7 +124,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  height: var(--header-h);
+  min-height: var(--header-h);
   background: rgba(17, 28, 26, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--hero-border);
@@ -134,12 +134,13 @@ button {
 .topbar-inner {
   max-width: 1220px;
   margin: 0 auto;
-  height: 100%;
-  padding: 0 14px;
+  min-height: var(--header-h);
+  padding: 8px 14px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 12px;
 }
 
 .brand {
@@ -182,6 +183,20 @@ button {
   overflow-x: auto;
   scrollbar-width: none;
   padding: 2px 0;
+  order: 3;
+  width: 100%;
+}
+
+@media (min-width: 680px) {
+  .topbar-inner {
+    flex-wrap: nowrap;
+    padding: 0 14px;
+    height: var(--header-h);
+  }
+  .match-switcher {
+    order: 0;
+    width: auto;
+  }
 }
 
 .match-switcher::-webkit-scrollbar {
@@ -596,17 +611,12 @@ button {
 
 .over-strip-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px 10px;
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--hero-border);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.over-strip-row::-webkit-scrollbar {
-  display: none;
 }
 
 .over-strip-label {
@@ -620,6 +630,7 @@ button {
 
 .over-pills {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 7px;
 }
@@ -1345,7 +1356,7 @@ button {
 .side-panel-inner {
   display: flex;
   flex-direction: column;
-  height: 520px;
+  height: clamp(340px, calc(100vh - 210px), 460px);
 }
 
 .scroll-area {
@@ -1521,6 +1532,12 @@ button {
   color: #6b460f;
 }
 
+.qa-a.errored {
+  background: var(--wicket-soft);
+  border-color: #f0b8b3;
+  color: #8f221a;
+}
+
 .qa-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1531,15 +1548,22 @@ button {
 .meta-tag {
   font-size: 10.5px;
   font-weight: 700;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 5px;
   background: rgba(13, 122, 82, 0.1);
   color: var(--brand);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .meta-tag.warn {
   background: rgba(183, 121, 31, 0.16);
   color: #7c5112;
+}
+
+.meta-tag.err {
+  background: rgba(201, 54, 43, 0.15);
+  color: #9e231a;
 }
 
 /* Empty & Loading states */
