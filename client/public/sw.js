@@ -1,5 +1,5 @@
-const CACHE_NAME = 'krikbuzz-live-v1';
-const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = 'krikbuzz-live-v2';
+const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg', '/stadium-hero.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,7 +29,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.pathname.startsWith('/ws')) return;
 
-  // Network-first for API match/scorecard reads so offline users see last cached snapshot
   if (url.pathname.startsWith('/api/matches')) {
     event.respondWith(
       fetch(request)
@@ -45,10 +44,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Skip other API routes
   if (url.pathname.startsWith('/api/')) return;
 
-  // Stale-while-revalidate for app shell and static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)

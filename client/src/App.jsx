@@ -50,6 +50,26 @@ export default function App() {
   const [mainTab, setMainTab] = useState('feed'); // feed | scorecard | predict
   const [sideTab, setSideTab] = useState('chat'); // chat | ask
   const [mobileTab, setMobileTab] = useState('feed'); // feed | scorecard | predict | chat | ask
+  const [lang, setLang] = useState(() => {
+    try {
+      return localStorage.getItem('krikbuzz_lang') || 'en';
+    } catch {
+      return 'en';
+    }
+  });
+  const [lastBall, setLastBall] = useState(null);
+
+  const toggleLang = useCallback(() => {
+    setLang((prev) => {
+      const next = prev === 'en' ? 'hinglish' : 'en';
+      try {
+        localStorage.setItem('krikbuzz_lang', next);
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
 
   const [wsState, setWsState] = useState('connecting'); // connected | reconnecting | offline
   const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
@@ -270,6 +290,7 @@ export default function App() {
             lastSeqRef.current = msg.seq;
             setLastSeq(msg.seq);
           }
+          setLastBall(msg);
           setBalls((prev) => {
             if (prev.some((b) => b.seq === msg.seq)) return prev;
             const next = [...prev, msg];
@@ -429,6 +450,16 @@ export default function App() {
               >
                 {m.status === 'live' && <span className="live-dot" aria-hidden="true" />}
                 <span>{m.shortTitle}</span>
+                {matchId === m.id && scorecard && (
+                  <span className="match-pill-score mono">
+                    {scorecard.runs}/{scorecard.wickets}
+                  </span>
+                )}
+                {matchId !== m.id && m.scorecard && m.scorecard.legalBalls > 0 && (
+                  <span className="match-pill-score mono">
+                    {m.scorecard.runs}/{m.scorecard.wickets}
+                  </span>
+                )}
               </button>
             ))}
           </nav>
@@ -441,6 +472,16 @@ export default function App() {
               {!isOnline || wsState === 'offline' ? <WifiOff size={12} /> : <Wifi size={12} />}
               <span className="mono">{connLabel}</span>
             </span>
+
+            <button
+              type="button"
+              className={`lang-pill ${lang === 'hinglish' ? 'active' : ''}`}
+              onClick={toggleLang}
+              aria-label={`Switch commentary language to ${lang === 'hinglish' ? 'English' : 'Hinglish'}`}
+              title="Toggle English / Hinglish commentary"
+            >
+              {lang === 'hinglish' ? 'Hinglish' : 'EN'}
+            </button>
 
             <button
               type="button"
@@ -488,7 +529,7 @@ export default function App() {
           </div>
         )}
 
-        <Scoreboard scorecard={scorecard} lastSeq={lastSeq} />
+        <Scoreboard scorecard={scorecard} lastSeq={lastSeq} lastBall={lastBall} />
 
         {user?.role === 'admin' && (
           <AdminBar
@@ -541,7 +582,13 @@ export default function App() {
               <div className="desktop-content" data-tab={mainTab}>
                 {mainTab === 'feed' && (
                   <div className="desktop-only-block">
-                    <BallFeed balls={balls} summaries={summaries} loading={loading} />
+                    <BallFeed
+                      balls={balls}
+                      summaries={summaries}
+                      scorecard={scorecard}
+                      lang={lang}
+                      loading={loading}
+                    />
                   </div>
                 )}
                 {mainTab === 'scorecard' && (
@@ -572,7 +619,13 @@ export default function App() {
 
               <div className="mobile-only">
                 {mobileTab === 'feed' && (
-                  <BallFeed balls={balls} summaries={summaries} loading={loading} />
+                  <BallFeed
+                    balls={balls}
+                    summaries={summaries}
+                    scorecard={scorecard}
+                    lang={lang}
+                    loading={loading}
+                  />
                 )}
                 {mobileTab === 'scorecard' && <ScorecardTable scorecard={scorecard} />}
                 {mobileTab === 'predict' && (

@@ -1768,3 +1768,475 @@ button {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* =========================================================
+   Broadcast Visual Upgrade: Stadium Hero, Charts & Polish
+   ========================================================= */
+
+.match-pill-score {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+}
+
+.match-pill.active .match-pill-score {
+  background: var(--hero);
+  color: #7ee3bc;
+}
+
+.lang-pill {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #e4ede9;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.lang-pill:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lang-pill.active {
+  background: rgba(243, 183, 73, 0.22);
+  border-color: #f3b749;
+  color: #f8d27d;
+}
+
+/* Stadium Floodlights Hero Backdrop */
+.hero-board {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 14px 36px rgba(10, 20, 17, 0.22);
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url('/stadium-hero.jpg');
+  background-size: cover;
+  background-position: center 48%;
+  transform: scale(1.02);
+  filter: saturate(0.95) contrast(1.04);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(10, 20, 18, 0.92) 0%, rgba(14, 29, 25, 0.80) 48%, rgba(11, 22, 19, 0.86) 100%),
+    linear-gradient(180deg, rgba(10, 18, 16, 0.45) 0%, rgba(10, 18, 16, 0.72) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 16px;
+}
+
+@media (min-width: 768px) {
+  .hero-content {
+    padding: 22px 26px;
+  }
+}
+
+.venue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #b7cbc4;
+}
+
+.seq-chip {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #d6e4de;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.team-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.batting-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7ee3bc;
+}
+
+.team-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 10px rgba(0, 0, 0, 0.26);
+}
+
+.score-big {
+  font-size: 36px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.rate-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+}
+
+.rate-pill.accent {
+  background: rgba(243, 183, 73, 0.18);
+  border-color: rgba(243, 183, 73, 0.35);
+  color: #f8d88c;
+}
+
+.innings-progress {
+  max-width: 420px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.innings-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1ea874 0%, #7ee3bc 100%);
+  transition: width 0.35s ease;
+}
+
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.crease-panel {
+  background: rgba(16, 28, 25, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.avatar-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.avatar-dot.bat {
+  background: rgba(13, 122, 82, 0.45);
+  color: #9ff0cf;
+  border: 1px solid rgba(126, 227, 188, 0.3);
+}
+
+.avatar-dot.bat.subtle {
+  background: rgba(255, 255, 255, 0.12);
+  color: #d6e2de;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.avatar-dot.bowl {
+  background: rgba(201, 54, 43, 0.36);
+  color: #ffb8b2;
+  border: 1px solid rgba(255, 156, 149, 0.3);
+}
+
+.sr-muted {
+  color: #9eb0aa;
+}
+
+/* Live Callout Ribbon (4 / 6 / Wicket) */
+.live-callout {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  animation: callout-pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes callout-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.live-callout.wicket {
+  background: rgba(201, 54, 43, 0.92);
+}
+
+.live-callout.six {
+  background: rgba(29, 95, 167, 0.92);
+}
+
+.live-callout.four {
+  background: rgba(183, 121, 31, 0.92);
+}
+
+.callout-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.callout-text {
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .live-callout {
+    margin-left: 0;
+    width: 100%;
+    border-radius: 10px;
+  }
+  .callout-text {
+    white-space: normal;
+  }
+}
+
+/* Manhattan Over-by-Over Chart */
+.manhattan-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px 10px;
+  margin-bottom: 14px;
+}
+
+.manhattan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.manhattan-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.manhattan-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.manhattan-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wicket);
+}
+
+.manhattan-bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 110px;
+  padding-top: 18px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.manhattan-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.manhattan-pair {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+
+.m-bar-slot {
+  width: 100%;
+  max-width: 24px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.m-bar-slot.empty {
+  opacity: 0;
+}
+
+.m-bar-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  transition: height 0.35s ease;
+}
+
+.m-bar {
+  width: 100%;
+  height: 100%;
+  min-height: 4px;
+  border-radius: 5px 5px 0 0;
+}
+
+.m-bar-val {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.m-wkts {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  display: flex;
+  gap: 2px;
+}
+
+.m-wkt-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wicket);
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+.m-over-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+
+/* End-of-Over Dividers & Row Highlights */
+.over-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  margin: 6px 0;
+  border-radius: 8px;
+  background: #ecefe9;
+  color: var(--text);
+  font-size: 11.5px;
+  border-left: 3px solid var(--brand);
+}
+
+.over-divider-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.02em;
+}
+
+.over-divider-right {
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.ball-item {
+  border-radius: 8px;
+  padding: 12px 8px;
+  transition: background 0.14s ease;
+}
+
+.ball-item:hover {
+  background: var(--surface-subtle);
+}
+
+.ball-item.row-wicket {
+  background: rgba(201, 54, 43, 0.055);
+}
+
+.ball-item.row-six {
+  background: rgba(29, 95, 167, 0.05);
+}
+
+.ball-item.row-four {
+  background: rgba(183, 121, 31, 0.055);
+}
+
+/* Leaderboard Podium Ranks */
+.rank-num.top2 {
+  background: #d5dce0;
+  color: #1f2933;
+}
+
+.rank-num.top3 {
+  background: #e4c1a1;
+  color: #3a2310;
+}
+
+/* Elevated Panel Polish */
+.panel-card {
+  box-shadow: 0 4px 18px rgba(17, 28, 26, 0.05);
+}
+
+.tab-btn.active {
+  background: rgba(13, 122, 82, 0.06);
+  border-radius: 8px 8px 0 0;
+}

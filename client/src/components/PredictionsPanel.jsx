@@ -151,7 +151,7 @@ export default function PredictionsPanel({
               key={row.userId}
               className={`rank-row ${user?.id === row.userId ? 'me' : ''}`}
             >
-              <span className={`rank-num ${row.rank === 1 ? 'top1' : ''}`}>{row.rank}</span>
+              <span className={`rank-num ${row.rank <= 3 ? `top${row.rank}` : ''}`}>{row.rank}</span>
               <div>
                 <div className="rank-name">
                   {row.name}
