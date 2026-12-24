@@ -529,7 +529,7 @@ export default function App() {
           </div>
         )}
 
-        <Scoreboard scorecard={scorecard} lastSeq={lastSeq} lastBall={lastBall} />
+        <Scoreboard scorecard={scorecard} lastSeq={lastSeq} lastBall={lastBall} lang={lang} />
 
         {user?.role === 'admin' && (
           <AdminBar

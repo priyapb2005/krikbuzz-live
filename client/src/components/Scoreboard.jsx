@@ -21,7 +21,7 @@ function initials(name) {
     .toUpperCase();
 }
 
-export default function Scoreboard({ scorecard, lastSeq, lastBall }) {
+export default function Scoreboard({ scorecard, lastSeq, lastBall, lang = 'en' }) {
   const [flash, setFlash] = useState(false);
   const [callout, setCallout] = useState(null);
 
@@ -34,31 +34,38 @@ export default function Scoreboard({ scorecard, lastSeq, lastBall }) {
 
   useEffect(() => {
     if (!lastBall || lastBall.replayed) return;
+    const hi = lang === 'hinglish';
     let next = null;
     if (lastBall.isWicket) {
       next = {
         tone: 'wicket',
         badge: 'WICKET',
-        text: `${lastBall.dismissedBatter || lastBall.batter} out (${lastBall.wicketType || 'out'}) · ${lastBall.bowler}`,
+        text: hi
+          ? `${lastBall.dismissedBatter || lastBall.batter} out (${lastBall.wicketType || 'out'})! ${lastBall.bowler} ka jaadu`
+          : `${lastBall.dismissedBatter || lastBall.batter} out (${lastBall.wicketType || 'out'}) · ${lastBall.bowler}`,
       };
     } else if (lastBall.runsOffBat === 6 && !lastBall.extraType) {
       next = {
         tone: 'six',
-        badge: 'SIX!',
-        text: `${lastBall.batter} sends ${lastBall.bowler} over the ropes!`,
+        badge: hi ? 'CHHAKKA!' : 'SIX!',
+        text: hi
+          ? `${lastBall.batter} ne ${lastBall.bowler} ko stand mein bheja!`
+          : `${lastBall.batter} sends ${lastBall.bowler} over the ropes!`,
       };
     } else if (lastBall.runsOffBat === 4 && !lastBall.extraType) {
       next = {
         tone: 'four',
-        badge: 'FOUR',
-        text: `${lastBall.batter} cracks a boundary off ${lastBall.bowler}!`,
+        badge: hi ? 'CHAUKA' : 'FOUR',
+        text: hi
+          ? `${lastBall.batter} ne ${lastBall.bowler} par boundary lagayi!`
+          : `${lastBall.batter} cracks a boundary off ${lastBall.bowler}!`,
       };
     }
     if (!next) return;
     setCallout({ ...next, key: lastBall.seq });
     const t = setTimeout(() => setCallout(null), 3200);
     return () => clearTimeout(t);
-  }, [lastBall?.seq]);
+  }, [lastBall?.seq, lang]);
 
   if (!scorecard) {
     return (

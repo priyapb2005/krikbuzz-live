@@ -2240,3 +2240,20 @@ button {
   background: rgba(13, 122, 82, 0.06);
   border-radius: 8px 8px 0 0;
 }
+
+/* Final polish: above-the-fold laptop side panel + non-overlapping mobile toasts */
+@media (min-width: 960px) {
+  .side-panel-inner {
+    height: clamp(290px, calc(100vh - 398px), 440px);
+  }
+}
+
+@media (max-width: 680px) {
+  .toast-container {
+    top: auto;
+    bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
